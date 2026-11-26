@@ -1,0 +1,270 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+   Tailwind CSS v4 @theme configuration
+   Maps design tokens to Tailwind utility classes (e.g. bg-lg-bg-surface)
+   ------------------------------------------------------------------------- */
+@theme {
+  --color-lg-bg-app: var(--lg-bg-app);
+  --color-lg-bg-sidebar: var(--lg-bg-sidebar);
+  --color-lg-bg-surface: var(--lg-bg-surface);
+  --color-lg-bg-elevated: var(--lg-bg-elevated);
+
+  --color-lg-text-primary: var(--lg-text-primary);
+  --color-lg-text-secondary: var(--lg-text-secondary);
+  --color-lg-text-muted: var(--lg-text-muted);
+
+  --color-lg-border: var(--lg-border);
+  --color-lg-border-subtle: var(--lg-border-subtle);
+
+  --color-lg-accent: var(--lg-accent);
+  --color-lg-accent-hover: var(--lg-accent-hover);
+  --color-lg-accent-muted: var(--lg-accent-muted);
+
+  --color-lg-success: var(--lg-success);
+  --color-lg-success-muted: var(--lg-success-muted);
+  --color-lg-warning: var(--lg-warning);
+  --color-lg-warning-muted: var(--lg-warning-muted);
+  --color-lg-error: var(--lg-error);
+  --color-lg-error-muted: var(--lg-error-muted);
+  --color-lg-pending: var(--lg-pending);
+  --color-lg-pending-muted: var(--lg-pending-muted);
+  --color-lg-info: var(--lg-info);
+  --color-lg-info-muted: var(--lg-info-muted);
+  --color-lg-neutral: var(--lg-neutral);
+  --color-lg-neutral-muted: var(--lg-neutral-muted);
+
+  --color-lg-focus-ring: var(--lg-focus-ring);
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================================================
+   LedgerGuard Design System — CSS Custom Properties
+   =========================================================================
+   Semantic tokens are set per theme via [data-theme="dark"] / [data-theme="light"].
+   Components consume --lg-* variables exclusively.
+   Never reference raw hex values in component stylesheets.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   Dark Theme (default) — Minimal Enterprise Financial Infrastructure
+   ------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  /* Surfaces */
+  --lg-bg-app:          #0B0E14;
+  --lg-bg-sidebar:      #0E121A;
+  --lg-bg-surface:      #121722;
+  --lg-bg-elevated:     #181F2E;
+
+  /* Text */
+  --lg-text-primary:    #F1F5F9;
+  --lg-text-secondary:  #94A3B8;
+  --lg-text-muted:      #8492A6;
+
+  /* Border */
+  --lg-border:          #1E2638;
+  --lg-border-subtle:   #151B28;
+
+  /* Accent (Financial Indigo) */
+  --lg-accent:          #6366F1;
+  --lg-accent-hover:    #818CF8;
+  --lg-accent-muted:    rgba(99, 102, 241, 0.12);
+
+  /* Status */
+  --lg-success:         #10B981;
+  --lg-success-muted:   rgba(16, 185, 129, 0.12);
+  --lg-warning:         #F59E0B;
+  --lg-warning-muted:   rgba(245, 158, 11, 0.12);
+  --lg-error:           #F43F5E;
+  --lg-error-muted:     rgba(244, 63, 94, 0.12);
+  --lg-pending:         #EAB308;
+  --lg-pending-muted:   rgba(234, 179, 8, 0.12);
+  --lg-info:            #06B6D4;
+  --lg-info-muted:      rgba(6, 182, 212, 0.12);
+  --lg-neutral:         #8492A6;
+  --lg-neutral-muted:   rgba(132, 146, 166, 0.12);
+
+  /* Interactive */
+  --lg-interactive-hover:   rgba(255, 255, 255, 0.04);
+  --lg-interactive-active:  rgba(255, 255, 255, 0.07);
+
+  /* Focus ring */
+  --lg-focus-ring:      rgba(99, 102, 241, 0.5);
+
+  /* Scrollbar */
+  --lg-scrollbar-track: #0B0E14;
+  --lg-scrollbar-thumb: #1E2638;
+}
+
+/* -------------------------------------------------------------------------
+   Light Theme — Minimal Enterprise Financial Infrastructure
+   ------------------------------------------------------------------------- */
+[data-theme="light"] {
+  /* Surfaces */
+  --lg-bg-app:          #F8F9FA;
+  --lg-bg-sidebar:      #FFFFFF;
+  --lg-bg-surface:      #FFFFFF;
+  --lg-bg-elevated:     #F1F3F6;
+
+  /* Text */
+  --lg-text-primary:    #0F172A;
+  --lg-text-secondary:  #475569;
+  --lg-text-muted:      #59677C;
+
+  /* Border */
+  --lg-border:          #E2E5EC;
+  --lg-border-subtle:   #EDF0F5;
+
+  /* Accent (Financial Indigo 600) */
+  --lg-accent:          #4F46E5;
+  --lg-accent-hover:    #4338CA;
+  --lg-accent-muted:    rgba(79, 70, 229, 0.08);
+
+  /* Status */
+  --lg-success:         #059669;
+  --lg-success-muted:   rgba(5, 150, 105, 0.08);
+  --lg-warning:         #D97706;
+  --lg-warning-muted:   rgba(217, 119, 6, 0.08);
+  --lg-error:           #E11D48;
+  --lg-error-muted:     rgba(225, 29, 72, 0.08);
+  --lg-pending:         #CA8A04;
+  --lg-pending-muted:   rgba(202, 138, 4, 0.08);
+  --lg-info:            #0891B2;
+  --lg-info-muted:      rgba(8, 145, 178, 0.08);
+  --lg-neutral:         #59677C;
+  --lg-neutral-muted:   rgba(89, 103, 124, 0.08);
+
+  /* Interactive */
+  --lg-interactive-hover:   rgba(0, 0, 0, 0.035);
+  --lg-interactive-active:  rgba(0, 0, 0, 0.06);
+
+  /* Focus ring */
+  --lg-focus-ring:      rgba(79, 70, 229, 0.35);
+
+  /* Scrollbar */
+  --lg-scrollbar-track: #F8F9FA;
+  --lg-scrollbar-thumb: #D1D5DB;
+}
+
+/* =========================================================================
+   Base reset and global styles
+   ========================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--lg-text-primary);
+  background-color: var(--lg-bg-app);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================================
+   Typography
+   ========================================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--lg-text-primary);
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--lg-text-secondary);
+  line-height: 1.6;
+}
+
+/* =========================================================================
+   Focus — visible, non-intrusive
+   ========================================================================= */
+:focus-visible {
+  outline: 2px solid var(--lg-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* =========================================================================
+   Scrollbar — custom, subtle
+   ========================================================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--lg-scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lg-scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lg-text-muted);
+}
+
+/* =========================================================================
+   Financial numerals — tabular for alignment
+   ========================================================================= */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* =========================================================================
+   Utility — visually hidden but accessible
+   ========================================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LedgerGuard — Financial Infrastructure, Made Observable." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>LedgerGuard</title>
+
+    <!--
+      Theme initialization — must run synchronously before React mounts.
+      Reads persisted preference from localStorage (or ?theme= query param)
+      and sets data-theme on <html>. This prevents any flash of incorrect theme.
+    -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var queryTheme = params.get('theme');
+          var stored = (queryTheme === 'light' || queryTheme === 'dark' || queryTheme === 'system')
+            ? queryTheme
+            : localStorage.getItem('ledgerguard-theme');
+          var validThemes = ['light', 'dark', 'system'];
+          var theme = validThemes.includes(stored) ? stored : 'dark';
+
+          if (theme === 'system') {
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', theme);
+          }
+          document.documentElement.setAttribute('data-theme-pref', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-theme-pref', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
